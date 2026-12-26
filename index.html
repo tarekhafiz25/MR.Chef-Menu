@@ -3571,7 +3571,7 @@ function buildDoc(state){
     '<title>'+TITLE+'</title><meta name="claude:viewport-fit-sides" content="cover">'+FONT_LINK+
     '<style id="app-style">'+$('#app-style').textContent+'</style>'+SHELL+
     '<script id="app-data" type="application/json">'+jsonForHtml(state)+'<\/script>'+
-    '<script id="app-js">'+$('#app-js').textContent+'<\/script><footer class="mc-social-wrap"><div class="mc-social" aria-label="تابعنا على مواقع التواصل الاجتماعي"><a href="https://www.facebook.com/100075559463994" target="_blank" rel="noopener noreferrer">فيسبوك</a><a href="https://www.instagram.com/mrche_f8" target="_blank" rel="noopener noreferrer">إنستغرام</a><a href="https://www.tiktok.com/@mrchefmtmmstrshyf@gmail.com" target="_blank" rel="noopener noreferrer">تيك توك</a><a href="https://wa.me/201111880629" target="_blank" rel="noopener noreferrer">واتساب 01111880629</a></div></footer><script>(function(){var src=document.querySelector(".mc-social-wrap .mc-social");if(!src)return;var host=document.querySelector("header")||document.querySelector("h1");if(host){var sec=host.closest("section,div,header")||host;if(!sec.querySelector(".mc-social")){sec.appendChild(src.cloneNode(true));}}})();</script></body></html>';
+    '<script id="app-js">'+$('#app-js').textContent+'<\/script></body></html>';
 }
 function buildStandalone(state,icon){
   const b=state.brand,desc=((b.name||'')+(b.tagline?' - '+b.tagline:'')).trim();
@@ -4328,4 +4328,4 @@ mo.observe(document.body,{childList:true,subtree:true});
 banners();modal();
 })();
 
-</script></body></html>
+</script><footer class="mc-social-wrap"><div class="mc-social" aria-label="تابعنا على مواقع التواصل الاجتماعي"><a href="https://www.facebook.com/100075559463994" target="_blank" rel="noopener noreferrer">فيسبوك</a><a href="https://www.instagram.com/mrche_f8" target="_blank" rel="noopener noreferrer">إنستغرام</a><a href="https://www.tiktok.com/@mrchefmtmmstrshyf@gmail.com" target="_blank" rel="noopener noreferrer">تيك توك</a><a href="https://wa.me/201111880629" target="_blank" rel="noopener noreferrer">واتساب 01111880629</a></div></footer><script>(function(){var src=document.querySelector(".mc-social-wrap .mc-social");if(!src)return;var host=document.querySelector("header")||document.querySelector("h1");if(host){var sec=host.closest("section,div,header")||host;if(!sec.querySelector(".mc-social")){sec.appendChild(src.cloneNode(true));}}})();</script></body></html>
