@@ -81,7 +81,7 @@ jobs:
           ('pasta','Tomato Sauce Pasta'):U+'1621996346565-e3dbc646d9a9?w=800&q=80&auto=format&fit=crop',('pasta','White Sauce Pasta'):U+'1702827761984-205e57a3a633?w=800&q=80&auto=format&fit=crop',
           ('pasta','Sujuk Pasta'):'https://plus.unsplash.com/premium_photo-1668771084581-00496b46a17e?w=800&q=80&auto=format&fit=crop',('pasta','Basterma Pasta'):U+'1551183053-bf91a1d81141?w=800&q=80&auto=format&fit=crop',
           ('western','Beef Burger'):U+'1568901346375-23c9450c58cd?w=800&q=80&auto=format&fit=crop',
-          ('western','Chicken Burger'):U+'1692737348416-0a4fa4cf1523?w=800&q=80&auto=format&fit=crop','Double Burger'):U+'1551782450-a2132b4ba21d?w=800&q=80&auto=format&fit=crop',
+          ('western','Chicken Burger'):U+'1692737348416-0a4fa4cf1523?w=800&q=80&auto=format&fit=crop',('western','Double Burger'):U+'1551782450-a2132b4ba21d?w=800&q=80&auto=format&fit=crop',
           ('western','Chicken Burger Special'):U+'1692737348416-0a4fa4cf1523?w=800&q=80&auto=format&fit=crop',
           ('western','Chicken Pane'):U+'1562967914-608f82629710?w=800&q=80&auto=format&fit=crop',
           ('western','Crispy Chicken'):U+'1562967914-608f82629710?w=800&q=80&auto=format&fit=crop',
