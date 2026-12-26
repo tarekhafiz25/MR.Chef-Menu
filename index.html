@@ -3077,7 +3077,7 @@ function reorderHtml(){
 function renderReorder(){const el=$('#reorder');if(el)el.innerHTML=reorderHtml()}
 let LANG=sget('localStorage',LS_NS+'lang')==='en'?'en':'ar';
 const TR={
-  natural:['بيتزا وفطير وكريب ومكرونة','Pizza, Feteer, Crepe & Pasta'],
+  natural:['بيتزا • كريب • مناقيش • مشويات','Pizza, Feteer, Crepe & Pasta'],
   search:['ابحث عن صنف…','Search products…'],
   browseCats:['تصفح الأقسام','Browse Categories'],
   all:['الكل','All'],allCats:['كل الأقسام','All Categories'],cats:['الأقسام','Categories'],
@@ -4112,8 +4112,8 @@ function onClick(e){
       S.reviews.push({id:uid('r'),name:n,stars:s,text:x});touch();renderAdminBody();renderMenu();toast('تمت إضافة التقييم (غير منشور بعد)');break}
     case 'dup-prod':{const o=baseProd(parts[1]);if(!o||!can('products'))break;const c=clone(o);c.id=uid('p');c.name=o.name+' (نسخة)';S.products.splice(S.products.indexOf(o)+1,0,c);touch();afterEdit();toast('تم نسخ المنتج (غير منشور بعد)');break}
     case 'bulk-price':{const pct=Number(toWest($('#bp-pct').value).replace(',','.'));const scope=$('#bp-cat').value;if(!isFinite(pct)||pct===0){toast('اكتب نسبة صحيحة غير الصفر');break}const f=1+pct/100;let n=0;S.products.forEach(p=>{if(scope!=='all'&&p.cat!==scope)return;const r=v=>p.unit==='g'?Math.round(v*f*100)/100:Math.round(v*f);p.price=r(Number(p.price)||0);if(p.old)p.old=r(Number(p.old)||0);(p.sizes||[]).forEach(s=>{s.price=r(Number(s.price)||0);if(s.old)s.old=r(Number(s.old)||0)});n++});touch();afterEdit();toast('تم تعديل أسعار '+n+' منتج بنسبة '+pct+'% (غير منشور بعد)');break}
-    case 'backup-dl':saveFile('pizza-fresh-backup.json',JSON.stringify(S,null,2),'application/json');break;
-    case 'excel-dl':{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const rows=['sep=;',['id','القسم','الاسم','السعر','السعر قبل الخصم','الحجم','الوصف','متاح'].join(';')];S.products.forEach(p=>rows.push([p.id,(catOf(p.cat)||{}).name||'',p.name,p.price,p.old||0,p.size||'',p.desc||'',p.avail?'نعم':'لا'].map(q).join(';')));saveFile('pizza-fresh-products.csv','\ufeff'+rows.join('\r\n'),'text/csv;charset=utf-8');break}
+    case 'backup-dl':saveFile('mister-chef-backup.json',JSON.stringify(S,null,2),'application/json');break;
+    case 'excel-dl':{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const rows=['sep=;',['id','القسم','الاسم','السعر','السعر قبل الخصم','الحجم','الوصف','متاح'].join(';')];S.products.forEach(p=>rows.push([p.id,(catOf(p.cat)||{}).name||'',p.name,p.price,p.old||0,p.size||'',p.desc||'',p.avail?'نعم':'لا'].map(q).join(';')));saveFile('mister-chef-products.csv','\ufeff'+rows.join('\r\n'),'text/csv;charset=utf-8');break}
     case 'preview-customer':ui.admin=false;renderAdmin();toast('دي معاينة المنيو زي ما العميل شايفه. ارجع من زر إدارة فوق.');break;
     case 'size':ui.sel[parts[1]]=parts[2];afterCart();break
     case 'open-review':ui.info={k:'review'};renderInfo();break;
