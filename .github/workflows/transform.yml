@@ -150,7 +150,7 @@ jobs:
             cat,name,en,price,img,desc,sizes=p
             if img not in outside and (cat,en) not in OVERRIDE:
               print('IMG FALLBACK',name,img,'->',fb.get(cat)); img=fb.get(cat,'pz_margherita')
-            pr={'id':'m'+str(i),'cat':cat,'name':name,'nameEn':en,'price':price,'unit':'p','step':1,'size':'','desc':desc,'img':'pfimg:'+img,'pop':False,'sizes':[]}
+            pr={'id':'m'+str(i),'cat':cat,'name':name,'nameEn':en,'price':price,'unit':'p','step':1,'avail':True,'descEn':'','info':'','size':'','desc':desc,'img':'pfimg:'+img,'pop':False,'sizes':[]}
             if (cat,en) in OVERRIDE: pr['img']=OVERRIDE[(cat,en)]
             if sizes:
               pr['sizes']=[{'id':'s'+str(j+1),'label':sz[0],'labelEn':sz[0],'price':sz[1],'old':0} for j,sz in enumerate(sizes)]
