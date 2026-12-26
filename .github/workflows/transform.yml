@@ -39,9 +39,9 @@ jobs:
           data['cats']=[{'id':c[0],'name':c[1],'nameEn':c[2],'note':'','video':''} for c in md['cats']]
           U='https://images.unsplash.com/photo-'; PX='https://images.pexels.com/photos/'
           OVERRIDE={
-          ('manaqish','Zaatar'):PX+'32592724/pexels-photo-32592724.jpeg?auto=compress&cs=tinysrgb&w=800',
+          ('manaqish','Zaatar'):PX+'32592723/pexels-photo-32592723/free-photo-of-delicious-middle-eastern-manakish-with-zaatar.jpeg?auto=compress&cs=tinysrgb&w=800',
           ('manaqish','Cottage Cheese'):PX+'27359350/pexels-photo-27359350.jpeg?auto=compress&cs=tinysrgb&w=800',
-          ('manaqish','Romy Cheese'):U+'1604382354936-07c5d9983bd3?w=800&q=80&auto=format&fit=crop',
+          ('manaqish','Romy Cheese'):PX+'6660053/pexels-photo-6660053.jpeg?auto=compress&cs=tinysrgb&w=800',
           ('manaqish','Mozzarella Cheese'):U+'1574071318508-1cdbab80d002?w=800&q=80&auto=format&fit=crop',
           ('manaqish','Spicy Romy Cheese'):PX+'8575714/pexels-photo-8575714.jpeg?auto=compress&cs=tinysrgb&w=800',
           ('manaqish','Cottage Cheese with Vegetables'):PX+'27359350/pexels-photo-27359350.jpeg?auto=compress&cs=tinysrgb&w=800',
