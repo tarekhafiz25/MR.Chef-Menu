@@ -12,29 +12,49 @@ jobs:
           python3 - <<'PY'
           import re,json
           s=open('index.html',encoding='utf-8').read()
+          print('LEN',len(s))
+          for pat in [r'<footer',r'<header',r'منذ',r'wa\.me',r'facebook',r'instagram',r'tiktok']:
+              m=re.search(pat,s)
+              print('PAT',pat,'found',bool(m))
+              if m:
+                  print(s[max(0,m.start()-200):m.start()+900].replace(chr(10),' | ')[:1100])
           m=re.search(r'<script id="app-data" type="application/json">(.*?)</script>',s,re.S)
           data=json.loads(m.group(1))
-          data['settings']['etaDelivery']=''
-          imgmap={'cr_sujouk':'cr_sausage','cr_beef':'cr_meat','cr_basterma':'cr_meat','cr_mixedmeat':'cr_meat','cr_veg':'cr_mushroom','cr_fries':'fries','cr_hotdog':'cr_sausage','cr_sweet':'crsw_choc','cr_nutella':'crsw_chocnuts','pa_sujouk':'pa_sausage','pa_basterma':'pa_beef','pa_plain':'pa_veg','add_pz_ranch':'xc_pz_ranch','add_pz_kiri':'add_kiri_cubes','pz_sosis':'pz_salami','pz_mixedmeat':'pz_supreme','xc_pz_margherita':'__pz_xc'}
-          byname={'فراخ':'ft_chicken','نجرسكو فراخ':'pa_negresco','كريب نوتيلا اوريو':'crsw_oreo','كريب لوتس':'sw_lotus'}
-          for p in data['products']:
-              img=p.get('img','')
-              key=img.split(':',1)[1] if ':' in img else img
-              if key in imgmap:
-                  p['img']=img.split(':')[0]+':'+imgmap[key]; print('IMG',p['name'],key,'->',imgmap[key])
-              if p['name'] in byname:
-                  p['img']=img.split(':')[0]+':'+byname[p['name']]; print('IMGNAME',p['name'],'->',byname[p['name']])
+          st=data.get('settings',{})
+          print('SETTINGS_BEFORE',json.dumps(st,ensure_ascii=False)[:1500])
+          st['facebook']='https://www.facebook.com/100075559463994'
+          st['facebookPage']='100075559463994'
+          st['instagram']='https://www.instagram.com/mrche_f8'
+          st['instagramHandle']='mrche_f8'
+          st['tiktok']='https://www.tiktok.com/@mrchefmtmmstrshyf@gmail.com'
+          st['tiktokHandle']='mrchefmtmmstrshyf@gmail.com'
+          if not any('201111880629' in str(v) or '01111880629' in str(v) for v in st.values()):
+              st['whatsapp']='https://wa.me/201111880629'
+              st['whatsappPhone']='01111880629'
+          data['settings']=st
+          print('SETTINGS_AFTER',json.dumps(st,ensure_ascii=False)[:1500])
           newjson=json.dumps(data,ensure_ascii=False,separators=(',',':'))
           s=s[:m.start()]+'<script id="app-data" type="application/json">'+newjson+'</script>'+s[m.end():]
-          s=s.replace('Pizza, Feteer, Crepe & Pasta','Pizza, Crepe, Manaqish & Grill')
-          s=s.replace('من 45 إلى 60 دقيقة','')
+          if 'mc-social' not in s:
+              css='<style>.mc-social{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:16px auto;padding:6px 10px}.mc-social a{display:inline-flex;align-items:center;gap:6px;background:#5b2d16;color:#fff!important;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;line-height:1}.mc-social a:hover{background:#7a3d1e}.mc-social-wrap{text-align:center;padding:10px 12px 26px}</style>'
+              if '</head>' in s:
+                  s=s.replace('</head>',css+'</head>',1)
+              links=[('فيسبوك','https://www.facebook.com/100075559463994'),('إنستغرام','https://www.instagram.com/mrche_f8'),('تيك توك','https://www.tiktok.com/@mrchefmtmmstrshyf@gmail.com'),('واتساب 01111880629','https://wa.me/201111880629')]
+              bar='<div class="mc-social" aria-label="تابعنا على مواقع التواصل الاجتماعي">'+''.join('<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+t+'</a>' for t,u in links)+'</div>'
+              static_footer='<footer class="mc-social-wrap">'+bar+'</footer>'
+              script='<script>(function(){var src=document.querySelector(".mc-social-wrap .mc-social");if(!src)return;var host=document.querySelector("header")||document.querySelector("h1");if(host){var sec=host.closest("section,div,header")||host;if(!sec.querySelector(".mc-social")){sec.appendChild(src.cloneNode(true));}}})();</script>'
+              inject=static_footer+script
+              if '</body>' in s:
+                  s=s.replace('</body>',inject+'</body>',1)
+              else:
+                  s=s+inject
           open('index.html','w',encoding='utf-8').write(s)
-          for w in ['pizza-fresh','Pizza Fresh','بيتزا فريش','pizzafresh','pfimg','pf-','45 إلى 60']:
+          for w in ['100075559463994','mrche_f8','mrchefmtmmstrshyf@gmail.com','mc-social','201111880629']:
               print('TRACE',w,s.count(w))
           PY
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add index.html
-          git diff --cached --quiet || git commit -m 'Fix Mister Chef settings and image keys'
+          git diff --cached --quiet || git commit -m 'Restore Mister Chef social links'
           git push
