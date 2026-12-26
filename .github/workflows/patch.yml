@@ -14,27 +14,27 @@ jobs:
           s=open('index.html',encoding='utf-8').read()
           m=re.search(r'<script id="app-data" type="application/json">(.*?)</script>',s,re.S)
           data=json.loads(m.group(1))
-          print('SETTINGS')
-          for k,v in data['settings'].items():
-              print(k,'=',str(v)[:150])
-          print('BRAND KEYS')
-          for k,v in data['brand'].items():
-              print(k,'=',str(v)[:100])
-          print('PFMAP KEYS')
-          keys=sorted(set(re.findall(r'"([a-z0-9_]+)":"images-hq/',s)))
-          print(','.join(keys))
-          for pat in ['pizza-fresh','بيتزا وفطير','وقت التوصيل']:
-              print('CTX',pat)
-              for mm in re.finditer(re.escape(pat),s):
-                  print(s[max(0,mm.start()-160):mm.start()+160].replace(chr(10),' ')[:340])
-          s=s.replace('pizza-fresh','mister-chef')
-          s=s.replace('بيتزا وفطير وكريب ومكرونة','بيتزا • كريب • مناقيش • مشويات')
+          data['settings']['etaDelivery']=''
+          imgmap={'cr_sujouk':'cr_sausage','cr_beef':'cr_meat','cr_basterma':'cr_meat','cr_mixedmeat':'cr_meat','cr_veg':'cr_mushroom','cr_fries':'fries','cr_hotdog':'cr_sausage','cr_sweet':'crsw_choc','cr_nutella':'crsw_chocnuts','pa_sujouk':'pa_sausage','pa_basterma':'pa_beef','pa_plain':'pa_veg','add_pz_ranch':'xc_pz_ranch','add_pz_kiri':'add_kiri_cubes','pz_sosis':'pz_salami','pz_mixedmeat':'pz_supreme','xc_pz_margherita':'__pz_xc'}
+          byname={'فراخ':'ft_chicken','نجرسكو فراخ':'pa_negresco','كريب نوتيلا اوريو':'crsw_oreo','كريب لوتس':'sw_lotus'}
+          for p in data['products']:
+              img=p.get('img','')
+              key=img.split(':',1)[1] if ':' in img else img
+              if key in imgmap:
+                  p['img']=img.split(':')[0]+':'+imgmap[key]; print('IMG',p['name'],key,'->',imgmap[key])
+              if p['name'] in byname:
+                  p['img']=img.split(':')[0]+':'+byname[p['name']]; print('IMGNAME',p['name'],'->',byname[p['name']])
+          newjson=json.dumps(data,ensure_ascii=False,separators=(',',':'))
+          s=s[:m.start()]+'<script id="app-data" type="application/json">'+newjson+'</script>'+s[m.end():]
+          s=s.replace('Pizza, Feteer, Crepe & Pasta','Pizza, Crepe, Manaqish & Grill')
+          s=s.replace('من 45 إلى 60 دقيقة','')
           open('index.html','w',encoding='utf-8').write(s)
-          print('pizza-fresh left',s.count('pizza-fresh'))
+          for w in ['pizza-fresh','Pizza Fresh','بيتزا فريش','pizzafresh','pfimg','pf-','45 إلى 60']:
+              print('TRACE',w,s.count(w))
           PY
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add index.html
-          git diff --cached --quiet || git commit -m 'Sweep remaining Pizza Fresh traces'
+          git diff --cached --quiet || git commit -m 'Fix Mister Chef settings and image keys'
           git push
