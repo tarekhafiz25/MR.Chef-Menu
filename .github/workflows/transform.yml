@@ -167,5 +167,5 @@ jobs:
           for mm in re.finditer(r'(?:localStorage|sessionStorage)[^\n;]{0,100}',s):
             print(mm.group(0)[:120])
           open('index.html','w',encoding='utf-8').write(s)
-          print('WROTE',len(s),'products',len(prods)
+          print('WROTE',len(s),'products',len(prods))
           PY
