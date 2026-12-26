@@ -18,7 +18,7 @@ jobs:
           outside=s[:m.start()]+s[m.end():]
           data=json.loads(m.group(1))
           md=json.load(open('mister-data.json',encoding='utf-8'))
-          logo='data:image/jpeg;base64,'+base64.b64encode(open('dc55a6df7078f46c759c8a3b1237a023199f052fdf40ece7b01489689c3fa33d.jpg','rb')).decode()
+          logo='data:image/jpeg;base64,'+base64.b64encode(open('dc55a6df7078f46c759c8a3b1237a023199f052fdf40ece7b01489689c3fa33d.jpg','rb').read()).decode()
           b=data['brand']
           b['name']='مستر شيف'; b['nameEn']='Mister Chef'
           b['tagline']='بيتزا • كريب • مناقيش • مشويات'; b['taglineEn']='Pizza • Crepe • Manaqish • Grill'
@@ -168,3 +168,5 @@ jobs:
             print(mm.group(0)[:120])
           open('index.html','w',encoding='utf-8').write(s)
           print('WROTE',len(s),'products',len(prods))
+
+PY
