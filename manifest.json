@@ -1,0 +1,14 @@
+{
+  "name": "مستر شيف",
+  "short_name": "مستر شيف",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#ffffff",
+  "theme_color": "#7f1d1d",
+  "icons": [
+    {"src": "18771b191e9805f2148b036c7ccafd3a10a48c061fb800952bde317504aa6b9f.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any"}
+  ]
+}
