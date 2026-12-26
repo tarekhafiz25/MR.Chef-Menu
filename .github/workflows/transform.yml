@@ -1,0 +1,69 @@
+name: transform
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sL https://raw.githubusercontent.com/tarekhafiz25/pizza-fresh-menu/main/index.html -o /tmp/p.html
+          python3 - <<'PY'
+          import re,json,base64
+          s=open('/tmp/p.html',encoding='utf-8').read()
+          m=re.search(r'<script id="app-data" type="application/json">(.*?)</script>',s,re.S)
+          assert m, 'app-data not found'
+          outside=s[:m.start()]+s[m.end():]
+          data=json.loads(m.group(1))
+          md=json.load(open('mister-data.json',encoding='utf-8'))
+          logo='data:image/jpeg;base64,'+base64.b64encode(open('dc55a6df7078f46c759c8a3b1237a023199f052fdf40ece7b01489689c3fa33d.jpg','rb').read()).decode()
+          b=data['brand']
+          b['name']='مستر شيف'; b['nameEn']='Mister Chef'
+          b['tagline']='بيتزا • كريب • مناقيش • مشويات'; b['taglineEn']='Pizza • Crepe • Manaqish • Grill'
+          b['since']='2026'
+          b['about']='مستر شيف — العوايد، عزية سكينة، شارع 13 القديمة، الإسكندرية. للطلب: 01270798914 — 01111880629 — 01015050349. يوميًا من 9 صباحًا حتى 2 فجرًا.'
+          b['aboutEn']='Mister Chef — Alawaid, Ezzat Sokina, 13 Old Street, Alexandria. Order: 01270798914 — 01111880629 — 01015050349. Daily 9:00 AM – 2:00 AM.'
+          b['logo']=logo
+          st=data['settings']
+          st['waNumber']='01111880629'; st['waFooter']='شكرًا لاختياركم مستر شيف'
+          st['menuUrl']='https://tarekhafiz25.github.io/mister-chef-menu/'
+          st['facebookUrl']='https://www.facebook.com/people/%D9%85%D8%B3%D8%AA%D8%B1-%D8%B4%D9%8A%D9%81/100075554639994/'
+          for k in ['instapayNumber','cashNumber','vodafoneNumber','instapayUrl','relayUrl','relayKey','posUrl']:
+              if k in st: st[k]=''
+          days=st.get('hours',{}).get('days') or []
+          tpl=dict(days[0]) if days else {'on':True,'from':'09:00','to':'02:00'}
+          tpl['on']=True; tpl['from']='09:00'; tpl['to']='02:00'
+          st['hours']={'days':[dict(tpl) for _ in range(len(days) or 7)]}
+          data['cats']=[{'id':c[0],'name':c[1],'nameEn':c[2],'note':'','video':''} for c in md['cats']]
+          fb={'pizza':'pz_margherita','crepe':'cr_chicken','sweet':'cr_chicken','syrian':'cr_chicken','pasta':'pa_chicken','grill':'pa_chicken','meals':'pa_chicken','western':'pz_beef','salads':'pa_veg','extras':'ft_cheese','manaqish':'ft_cheese'}
+          prods=[]
+          for i,p in enumerate(md['products'],1):
+              cat,name,en,price,img,desc,sizes=p
+              if img not in outside:
+                  print('IMG FALLBACK',name,img,'->',fb.get(cat)); img=fb.get(cat,'pz_margherita')
+              pr={'id':'m'+str(i),'cat':cat,'name':name,'nameEn':en,'price':price,'unit':'p','step':1,'size':'','desc':desc,'descEn':'','info':'','img':'pfimg:'+img,'avail':True,'old':0,'barcode':''}
+              if sizes:
+                  pr['sizes']=[{'id':'s'+str(j+1),'label':sz[0],'labelEn':sz[0],'price':sz[1],'old':0} for j,sz in enumerate(sizes)]
+                  pr['price']=sizes[0][1]
+              prods.append(pr)
+          data['products']=prods
+          newjson=json.dumps(data,ensure_ascii=False,separators=(',',':'))
+          s=s[:m.start()]+'<script id="app-data" type="application/json">'+newjson+'</script>'+s[m.end():]
+          reps=[('بيتزا فريش','مستر شيف'),('Pizza Fresh','Mister Chef'),('PIZZA FRESH','MISTER CHEF'),('PizzaFresh','MisterChef'),('pizza-fresh-menu','mister-chef-menu'),('pizzafresh','misterchef'),('pizza_fresh','mister_chef'),('pfimg','mcimg'),('pf-','mc-'),('mister-chef-menu/og.jpg','mister-chef-menu/dc55a6df7078f46c759c8a3b1237a023199f052fdf40ece7b01489689c3fa33d.jpg')]
+          for a,bb in reps: s=s.replace(a,bb)
+          for w in ['بيتزا فريش','Pizza Fresh','PIZZA FRESH','pizza-fresh','pizzafresh','pizza_fresh','pfimg','pf-']:
+              print('TRACE',w,s.count(w))
+          print('STORE KEYS')
+          for mm in re.finditer(r'(?:localStorage|sessionStorage)[^\n;]{0,100}',s):
+              print(mm.group(0)[:120])
+          open('index.html','w',encoding='utf-8').write(s)
+          print('WROTE',len(s),'products',len(prods))
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          git diff --cached --quiet || git commit -m 'Rebuild Mister Chef menu on Pizza Fresh system'
+          git push
