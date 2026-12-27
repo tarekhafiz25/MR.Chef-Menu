@@ -1,0 +1,45 @@
+name: wa-fix
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/wa-fix.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace wrong WhatsApp number
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          pairs=[('201000783581','201111880629'),('01000783581','01111880629'),('1000783581','1111880629')]
+          total=0
+          for name in ['index.html','upgrade-config.js','mister-data.json','sw.js']:
+              p=pathlib.Path(name)
+              if not p.exists(): continue
+              s=p.read_text(encoding='utf-8',errors='ignore')
+              orig=s
+              for old,new in pairs:
+                  c=s.count(old)
+                  if c:
+                      print(name,old,'count',c)
+                      for m in list(re.finditer(re.escape(old),s))[:5]:
+                          print('CTX',s[max(0,m.start()-140):m.end()+140].replace(chr(10),' '))
+                      s=s.replace(old,new)
+                      total+=c
+              if s!=orig:
+                  p.write_text(s,encoding='utf-8')
+                  print('updated',name)
+          print('TOTAL_REPLACED',total)
+          assert total>0, 'wrong number not found in any form'
+          PY
+      - name: Commit
+        run: |
+          git config user.name "wa-fix"
+          git config user.email "actions@github.com"
+          git add index.html upgrade-config.js mister-data.json sw.js
+          git diff --cached --stat
+          git commit -m "Fix WhatsApp number to 201111880629 (floating/cart)" || echo "nothing to commit"
+          git push
