@@ -26,8 +26,8 @@ jobs:
               link = '<link rel="manifest" href="manifest.json">'
               if '</head>' in s:
                   s = s.replace('</head>', link + '</head>', 1); changed = True
-          if 'src="upgrade-config.js"' not in s:
-              snippet = '<script src="upgrade-config.js"></script><script src="https://tarekhafiz25.github.io/pizza-fresh-menu/upgrade.js"></script>'
+          if 'menu-upgrade-injected' not in s:
+              snippet = '<!--menu-upgrade-injected--><script src="upgrade-config.js"></script><script src="https://tarekhafiz25.github.io/pizza-fresh-menu/upgrade.js"></script>'
               if '</body>' in s:
                   head, sep, tail = s.rpartition('</body>')
                   s = head + snippet + sep + tail; changed = True
