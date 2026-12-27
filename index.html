@@ -4265,7 +4265,7 @@ try{
 (function boot(){
   try{const qp=new URLSearchParams(location.search);
     ['relay','key','pos'].forEach(k=>{if(qp.get(k))sset('localStorage',LS_NS+k,qp.get(k).trim())});
-    S.settings.waNumber='201000783581';
+    S.settings.waNumber='201111880629';
   }catch(e){}
   const sess=sget('sessionStorage',LS_NS+'admin');
   if(sess){const r=resolveUser(sess.id);if(r){admin=r;loadDraft()}else sdel('sessionStorage',LS_NS+'admin')}
