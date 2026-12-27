@@ -1,4 +1,4 @@
-var CACHE='mu-mr-chef-v1';
+var CACHE='mu-mr-chef-v2';
 var CORE=['./','index.html','manifest.json','upgrade-config.js','18771b191e9805f2148b036c7ccafd3a10a48c061fb800952bde317504aa6b9f.jpg'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(CORE)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==CACHE}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
