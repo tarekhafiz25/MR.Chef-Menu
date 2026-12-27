@@ -23,8 +23,8 @@ jobs:
           b['name']='مستر شيف'; b['nameEn']='Mister Chef'
           b['tagline']='بيتزا • كريب • مناقيش • مشويات'; b['taglineEn']='Pizza • Crepe • Manaqish • Grill'
           b['since']='2026'
-          b['about']='مستر شيف — العوايد، عزية سكينة، شارع 13 القديمة، الإسكندرية. للطلب: 01270798914 — 01111880629 — 01015050349. يوميًا من 9 صباحًا حتى 2 فجرًا'
-          b['aboutEn']='Mister Chef — Alawaid, Ezzat Sokina, 13 Old Street, Alexandria. Order: 01270798914 — 01111880629 — 01015050349. Daily 9 AM – 2 AM'
+          b['about']='مستر شيف — العوايد، عزية سكينة، قمة شارع 13 من شارع السوق أمام مسجد قباء، الإسكندرية. للطلب: 01270798914 — 01111880629 — 01015050349. يوميًا من 9 صباحًا حتى 2 فجرًا'
+          b['aboutEn']='Mister Chef — Alawaid, Ezzat Sokina, Top of Street 13 from El Souk Street, in front of Quba Mosque, Alexandria. Order: 01270798914 — 01111880629 — 01015050349. Daily 9 AM – 2 AM'
           b['logo']=logo
           st=data['settings']
           st['waNumber']='01111880629'; st['waFooter']='شكرًا لاختياركم مستر شيف'
