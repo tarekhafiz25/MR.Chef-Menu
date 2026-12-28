@@ -20,15 +20,15 @@ jobs:
           md=json.load(open('mister-data.json',encoding='utf-8'))
           logo='data:image/jpeg;base64,'+base64.b64encode(open('dc55a6df7078f46c759c8a3b1237a023199f052fdf40ece7b01489689c3fa33d.jpg','rb').read()).decode()
           b=data['brand']
-          b['name']='مستر شيف'; b['nameEn']='Mister Chef'
+          b['name']='مستر شيف'; b['nameEn']='MR.Chef'
           b['tagline']='بيتزا • كريب • مناقيش • مشويات'; b['taglineEn']='Pizza • Crepe • Manaqish • Grill'
           b['since']='2026'
           b['about']='مستر شيف — العوايد، عزية سكينة، قمة شارع 13 من شارع السوق أمام مسجد قباء، الإسكندرية. للطلب: 01270798914 — 01111880629 — 01015050349. يوميًا من 9 صباحًا حتى 2 فجرًا'
-          b['aboutEn']='Mister Chef — Alawaid, Ezzat Sokina, Top of Street 13 from El Souk Street, in front of Quba Mosque, Alexandria. Order: 01270798914 — 01111880629 — 01015050349. Daily 9 AM – 2 AM'
+          b['aboutEn']='MR.Chef — Alawaid, Ezzat Sokina, Top of Street 13 from El Souk Street, in front of Quba Mosque, Alexandria. Order: 01270798914 — 01111880629 — 01015050349. Daily 9 AM – 2 AM'
           b['logo']=logo
           st=data['settings']
           st['waNumber']='01111880629'; st['waFooter']='شكرًا لاختياركم مستر شيف'
-          st['menuUrl']='https://tarekhafiz25.github.io/mister-chef-menu/'
+          st['menuUrl']='https://tarekhafiz25.github.io/MR.Chef-Menu/'
           st['facebookUrl']='https://www.facebook.com/people/%D9%85%D8%B3%D8%AA%D8%B1-%D8%B4%D9%8A%D9%81/10007554639994/'
           for k in ['instapayNumber','cashNumber','vodafoneNumber','instapayUrl','relayUrl','relayKey','posUrl','posKey']:
             if k in st: st[k]=''
@@ -39,7 +39,7 @@ jobs:
           data['cats']=[{'id':c[0],'name':c[1],'nameEn':c[2],'note':'','video':''} for c in md['cats']]
           U='https://images.unsplash.com/photo-'; PX='https://images.pexels.com/photos/'
           OVERRIDE={
-          ('manaqish','Minced Beef'):U+'1621070766841-a7bf1ee96df0?w=800&q=80&auto=format&fit=crop',('manaqish','Mozzarella with Minced Beef'):U+'1621070766841-a7bf1ee96df0?w=800&q=80&auto=format&fit=crop',('manaqish','Sujuk'):'https://plus.unsplash.com/premium_photo-1668771084581-00496b46a17e?w=800&q=80&auto=format&fit=crop',('manaqish','Mozzarella with Sujuk'):'https://plus.unsplash.com/premium_photo-1668771084581-00496b46a17e?w=800&q=80&auto=format&fit=crop',('manaqish','Chicken'):U+'1655471264183-068c91041ba5?w=800&q=80&auto=format&fit=crop',('manaqish','Tuna'):U+'1672078857105-a1229a7033b8?w=800&q=80&auto=format&fit=crop',('manaqish','Mixed Meats'):'https://plus.unsplash.com/premium_photo-1668771084581-00496b46a17e?w=800&q=80&auto=format&fit=crop',('manaqish','Mister Chef Special'):U+'1621070766841-a7bf1ee96df0?w=800&q=80&auto=format&fit=crop',('manaqish','Zaatar'):PX+'32592723/pexels-photo-32592723/free-photo-of-delicious-middle-eastern-manakish-with-zaatar.jpeg?auto=compress&cs=tinysrgb&w=800',
+          ('manaqish','Minced Beef'):U+'1621070766841-a7bf1ee96df0?w=800&q=80&auto=format&fit=crop',('manaqish','Mozzarella with Minced Beef'):U+'1621070766841-a7bf1ee96df0?w=800&q=80&auto=format&fit=crop',('manaqish','Sujuk'):'https://plus.unsplash.com/premium_photo-1668771084581-00496b46a17e?w=800&q=80&auto=format&fit=crop',('manaqish','Mozzarella with Sujuk'):'https://plus.unsplash.com/premium_photo-1668771084581-00496b46a17e?w=800&q=80&auto=format&fit=crop',('manaqish','Chicken'):U+'1655471264183-068c91041ba5?w=800&q=80&auto=format&fit=crop',('manaqish','Tuna'):U+'1672078857105-a1229a7033b8?w=800&q=80&auto=format&fit=crop',('manaqish','Mixed Meats'):'https://plus.unsplash.com/premium_photo-1668771084581-00496b46a17e?w=800&q=80&auto=format&fit=crop',('manaqish','MR.Chef Special'):U+'1621070766841-a7bf1ee96df0?w=800&q=80&auto=format&fit=crop',('manaqish','Zaatar'):PX+'32592723/pexels-photo-32592723/free-photo-of-delicious-middle-eastern-manakish-with-zaatar.jpeg?auto=compress&cs=tinysrgb&w=800',
           ('manaqish','Cottage Cheese'):PX+'27359350/pexels-photo-27359350.jpeg?auto=compress&cs=tinysrgb&w=800',
           ('manaqish','Romy Cheese'):PX+'27359350/pexels-photo-27359350.jpeg?auto=compress&cs=tinysrgb&w=800',
           ('manaqish','Mozzarella Cheese'):U+'1574071318508-1cdbab80d002?w=800&q=80&auto=format&fit=crop',
@@ -61,7 +61,7 @@ jobs:
           ('crepe','Basterma Crepe'):U+'1529006557810-274b9b2fc783?w=800&q=80&auto=format&fit=crop',
           ('crepe','Shrimp Crepe'):U+'1563379926898-05f4575a45d8?w=800&q=80&auto=format&fit=crop',
           ('crepe','Mixed Meats Crepe'):U+'1621070766841-a7bf1ee96df0?w=800&q=80&auto=format&fit=crop',
-          ('crepe','Mister Chef Crepe'):U+'1621070766841-a7bf1ee96df0?w=800&q=80&auto=format&fit=crop',
+          ('crepe','MR.Chef Crepe'):U+'1621070766841-a7bf1ee96df0?w=800&q=80&auto=format&fit=crop',
           ('crepe','Vegetables Crepe'):'https://plus.unsplash.com/premium_photo-1675451537771-0dd5b06b3985?w=800&q=80&auto=format&fit=crop',
           ('crepe','Fries Crepe'):U+'1573080496219-bb080dd4f877?w=800&q=80&auto=format&fit=crop',
           ('crepe','Hot Dog Crepe'):'https://plus.unsplash.com/premium_photo-1776375130906-46f3f8470f58?w=800&q=80&auto=format&fit=crop',
@@ -157,7 +157,7 @@ jobs:
           data['products']=prods
           newjson=json.dumps(data,ensure_ascii=False,separators=(',',':'))
           s=s[:m.start()]+'<script id="app-data" type="application/json">'+newjson+'</script>'+s[m.end():]
-          reps=[('بيتزا فريش','مستر شيف'),('Pizza Fresh','Mister Chef'),('PIZZA FRESH','MISTER CHEF'),('PizzaFresh','MisterChef'),('pizza_fresh','mister_chef'),('pfimg','mcimg'),('pf-','mc-')]
+          reps=[('بيتزا فريش','مستر شيف'),('Pizza Fresh','MR.Chef'),('PIZZA FRESH','MR.CHEF'),('PizzaFresh','MisterChef'),('pizza_fresh','mister_chef'),('pfimg','mcimg'),('pf-','mc-')]
           for a,bb in reps: s=s.replace(a,bb)
           for w in ['بيتزا فريش','Pizza Fresh','PIZZA FRESH','pizza-fresh','pizzafresh','pizza_fresh','pfimg','pf-']:
             print('TRACE',w,s.count(w))
