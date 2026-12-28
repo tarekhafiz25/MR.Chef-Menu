@@ -16,7 +16,7 @@ jobs:
           import pathlib, re
           pairs=[('201000783581','201111880629'),('01000783581','01111880629'),('1000783581','1111880629')]
           total=0
-          for name in ['index.html','upgrade-config.js','mister-data.json','sw.js']:
+          for name in ['index.html','upgrade-config.js','mr-chef-data.json','sw.js']:
               p=pathlib.Path(name)
               if not p.exists(): continue
               s=p.read_text(encoding='utf-8',errors='ignore')
@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "wa-fix"
           git config user.email "actions@github.com"
-          git add index.html upgrade-config.js mister-data.json sw.js
+          git add index.html upgrade-config.js mr-chef-data.json sw.js
           git diff --cached --stat
           git commit -m "Fix WhatsApp number to 201111880629 (floating/cart)" || echo "nothing to commit"
           git push

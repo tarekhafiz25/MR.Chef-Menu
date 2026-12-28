@@ -17,7 +17,7 @@ jobs:
           assert m, 'app-data not found'
           outside=s[:m.start()]+s[m.end():]
           data=json.loads(m.group(1))
-          md=json.load(open('mister-data.json',encoding='utf-8'))
+          md=json.load(open('mr-chef-data.json',encoding='utf-8'))
           logo='data:image/jpeg;base64,'+base64.b64encode(open('dc55a6df7078f46c759c8a3b1237a023199f052fdf40ece7b01489689c3fa33d.jpg','rb').read()).decode()
           b=data['brand']
           b['name']='مستر شيف'; b['nameEn']='MR.Chef'
